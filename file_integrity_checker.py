@@ -34,6 +34,6 @@ def hash_directory(root):
     for folder, subfolders, filenames in os.walk(root):
         print(folder, filenames)
     
-    hash_directory("sample_data/monitored")
+hash_directory("sample_data/monitored")
     
     
