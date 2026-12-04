@@ -31,9 +31,16 @@ def hash_directory(root):
         dictionary of {file name: hash(of the file)} for each file in the folder
     """
     
+    hashes = {}
     for folder, subfolders, filenames in os.walk(root):
-        print(folder, filenames)
+        for name in filenames:
+            full_path = os.path.join(folder, name)
+            short_name = os.path.relpath(full_path, root)
+            hashes[short_name] = sha256_file(full_path)
+    return hashes
     
-hash_directory("sample_data/monitored")
+result = hash_directory("sample_data/monitored")
+for name, file_hash in result.items():
+    print(name, file_hash[:16] + "...")
     
     
