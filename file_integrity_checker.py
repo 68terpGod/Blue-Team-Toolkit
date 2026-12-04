@@ -38,9 +38,18 @@ def hash_directory(root):
             short_name = os.path.relpath(full_path, root)
             hashes[short_name] = sha256_file(full_path)
     return hashes
+
+def save_baseline(hashes, path):
+    with open(path, "w") as f:
+        json.dump(hashes, f, indent = 2)
+        
+def load_baseline(path):
+    with open(path, "r") as f:
+        return json.load(f)
     
-result = hash_directory("sample_data/monitored")
-for name, file_hash in result.items():
-    print(name, file_hash[:16] + "...")
-    
-    
+hashes = hash_directory("sample_data/monitored")
+save_baseline(hashes, "baseline.json")
+
+loaded = load_baseline("baseline.json")
+print(loaded)
+print("Match:", loaded == hashes)
