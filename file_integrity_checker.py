@@ -21,7 +21,7 @@ def sha256_file(path: str) -> str:
             h.update(chunk)
     return h.hexdigest()
 
-def hash_directory(root):
+def hash_directory(root: str) -> dict[str, str]:
     """Hashes an entire folder
     
     Args:
@@ -39,17 +39,46 @@ def hash_directory(root):
             hashes[short_name] = sha256_file(full_path)
     return hashes
 
-def save_baseline(hashes, path):
+def save_baseline(hashes: dict[str, str], path: str):
+    """writes a dictionary into a json file
+    
+    Args:
+        hashes (dict): a dict of files in a folder {file: hash}
+        path (str): Name of the file
+    """
     with open(path, "w") as f:
         json.dump(hashes, f, indent = 2)
         
-def load_baseline(path):
+def load_baseline(path: str) -> str:
+    """Reads the json file
+    
+    Args: 
+        path (str): name of the file to be read
+        
+    returns:
+        contents of the file
+    """
     with open(path, "r") as f:
         return json.load(f)
     
-hashes = hash_directory("sample_data/monitored")
-save_baseline(hashes, "baseline.json")
-
-loaded = load_baseline("baseline.json")
-print(loaded)
-print("Match:", loaded == hashes)
+def compare(baseline: dict[str, str], current: dict[str, str]) -> dict[str, list[str]]:
+    """Compares a saved baseline with a fresh scan of the folder
+    
+    Args: 
+        baseline (dict): {file name: hash} file contents of the original folder
+        current (dict): {file name: hash} file contents of the updated folder
+        
+    returns:
+        dict with lists of "modified", "added", and "deleted" file names
+    """
+    base = set(baseline)
+    cur = set(current)
+    added = sorted(cur - base) #Shows the files added compared to the original
+    deleted = sorted(base - cur) #Shows the files deleted compare to the original
+    modified = [] #Files that have been modified
+    for name in base & cur:
+        if base[name] != cur[name]:
+            modified.append(name)
+        modified.sort() #Sorting by name to make sure the return is the same every time
+    return {"modified": modified, "added": added, "deleted": deleted}
+    
