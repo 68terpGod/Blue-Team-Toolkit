@@ -1,9 +1,10 @@
 # Blue-Team-Toolkit
 Beginner defensive security tools written using Python. Built while studying for CompTia Security+ (SY0-701)
-Tool | Status | What it does
-File Integrity Checker (file_integrity_checker.py) | Complete | Detects if a file was modified, added, or deleted using SHA-256 baselines
-Password Auditor | In progress | Scores password strength and checks against commonly leaked/used passwords
-Log Analyzer | Planned | Detects SSH brute-force and password-spraying in authorization logs
+| Tool | Status | What it does |
+|---|---|---|
+| [File Integrity Checker](file_integrity_checker.py) | ✅ Complete | Detects modified, added, and deleted files using SHA-256 baselines |
+| Password Auditor | 🚧 In progress | Scores password strength and checks against common/leaked passwords |
+| Log Analyzer | 📋 Planned | Detects SSH brute-force and password-spraying attacks in auth logs |
 
 ## File Integrity Checker 
 The same idea behind common tools like Tripwire and Wazuh.
