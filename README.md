@@ -7,10 +7,11 @@ Beginner defensive security tools written using Python. Built while studying for
 | Log Analyzer | 📋 Planned | Detects SSH brute-force and password-spraying attacks in auth logs |
 
 ## File Integrity Checker 
-The same idea behind common tools like Tripwire and Wazuh.
 
-1. ** baseline ** hashes every file in a folder with SHA-256 and saves the results as a snapshot
-2. ** check ** hashes the folder again, compares with the known-good snapshot, and reports any file that was modified, added, or deleted
+A simple **file integrity monitor (FIM)**, the same idea behind tools like Tripwire and Wazuh.
+
+1. **`baseline`** hashes every file in a folder with SHA-256 and saves the results as a known-good snapshot.
+2. **`check`** hashes the folder again, compares it with the snapshot, and reports any file that was **modified, added, or deleted**.
 
 Making the smallest change to a file's contents completely changes the hash, so any change will be detected
 
