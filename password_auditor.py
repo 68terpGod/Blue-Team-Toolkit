@@ -1,5 +1,5 @@
-
-
+import string
+import math
 
 def return_passwords(path: str) -> set[str]:
     """
@@ -16,10 +16,32 @@ def return_passwords(path: str) -> set[str]:
         password_set = set(line.strip().lower() for line in file if line.strip())
     return password_set
 
-words = return_passwords("sample_data/common_passwords.txt")
-print(len(words))            # should be 50
-print("password" in words)   # True
-print("Password" in words)   # False: the set is lowercase, so lowercase the password before checking
-
-
+def estimate_entropy(password: str) -> float:
+    """
+    Takes a password and returns how hard it would be to brute-force,
+    measured in bits
+    
+    Args:
+        password (str): the password we are checking
+        
+    Returns:
+        entropy (float): the rating of difficulty to brute force this password,
+                        rounded to one decimal place
+    """
+    
+    pool_size = 0
+    
+    if any(char in string.ascii_lowercase for char in password):
+        pool_size += 26
+    if any(char in string.ascii_uppercase for char in password):
+        pool_size += 26
+    if any(char in string.digits for char in password):
+        pool_size += 10
+    if any(char in string.punctuation for char in password):
+        pool_size += 33
+    if pool_size == 0: return 0 # returns 0 for an empty password
+    entropy = round(len(password) * math.log2(pool_size), 1) # calculates entropy, rounded to 1 decimal place
+    return entropy
+    
+            
 
