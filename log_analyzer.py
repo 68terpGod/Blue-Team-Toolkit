@@ -61,7 +61,7 @@ def parse(file: str, year: int = YEAR) -> tuple[dict, list]:
             if (m :=FAILED_RE.match(line)):
                 time = time_stamp(m["ts"], year)
                 was_invalid = bool(m["invalid"])
-                failures[m["ip"]].append((time, [m["user"]], was_invalid))
+                failures[m["ip"]].append((time, m["user"], was_invalid))
             elif (m :=SUCCESS_RE.match(line)):
                 time = time_stamp(m["ts"], year)
                 successes.append((time, m["user"], m["ip"], m["method"]))
@@ -168,4 +168,49 @@ def analyze(path: str, threshold = 5, window_length = 10, year = YEAR) -> dict:
         "threshold": f"{threshold} failures in {window_length} min",
         "alerts": alerts,
     }
+
+def print_report(result: dict):
+    """
+    Prints the results of analyze() as a readable report.
+
+    Args:
+        result (dict): the summary dictionary returned by analyze()
+
+    Returns:
+        None. Prints the totals, then each alert with a recommended action.
+        CRITICAL alerts (an attacker who logged in) are flagged with "!!".
+    """
+    print("=" * 60)                                              
+    print(" SSH Authentication Log Report")                      
+    print("=" * 60)
+    print(f" Failed logins:      {result['failed_logins']}")     
+    print(f" Successful logins:  {result['successful_logins']}")
+    print(f" Alert threshold:    {result['threshold']}")
+    print("-" * 60)                                              
+
+    if not result["alerts"]:                                     
+        print(" No suspicious activity found.")
+        return                                                   
+
+    for alert in result["alerts"]:                               # one block per flagged IP
+        print(f" [{alert['severity']}] {alert['ip']} - {alert['pattern']}")
+        print(f"   Failures: {alert['total_failures']} total, "
+              f"{alert['peak_failures_in_window']} at peak")     
+        print(f"   Window:   {alert['first_seen']} -> {alert['last_seen']}")
+        users = alert["usernames_tried"]
+        print(f"   Users tried ({len(users)}): {', '.join(users)}")   # "admin, root, ubuntu"
+
+        s = alert["successful_login_after"]                      
+        if s is not None:                                        # the attacker got in
+            print(f"   !! SUCCESSFUL LOGIN as '{s['user']}' at {s['time']} "
+                  f"({s['method']}) - possible compromise")
+            print("   Recommended: disable the account, end its sessions, "
+                  "block the IP, begin incident response.")
+        else:                                                    # attack, but no success
+            print("   Recommended: block the IP (firewall/fail2ban); "
+                  "confirm MFA or key-only SSH.")
+        print()                                                  # blank line between alerts
     
+    
+print_report(analyze("sample_data/auth.log"))                 # two alerts, CRITICAL first
+print_report(analyze("sample_data/auth.log", threshold=50))   # "No suspicious activity found."
