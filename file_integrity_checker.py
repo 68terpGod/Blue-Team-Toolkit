@@ -129,6 +129,22 @@ def check_command(args: argparse.Namespace) -> int:
     return 1
     
 def main():
+    """
+    Runs the file integrity checker from the command line.
+
+    Commands:
+        baseline DIRECTORY [-o OUTPUT]
+            Hashes every file in DIRECTORY with SHA-256 and saves the
+            results as a known-good snapshot (default: baseline.json).
+
+        check DIRECTORY [-b BASELINE]
+            Hashes DIRECTORY again, compares it with the saved snapshot
+            (default: baseline.json), and reports files that were
+            modified, added, or deleted.
+
+    Exits with code 0 if nothing changed, or 1 if any change was found,
+    so the check can be scheduled (Task Scheduler or cron) to raise alerts.
+    """
     parser = argparse.ArgumentParser(description = "Simple file integrity monitor (SHA-256)")
     sub = parser.add_subparsers(dest = "command", required = True)
     
