@@ -1,0 +1,47 @@
+Dec  3 07:17:00 web01 CRON[3219]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 07:20:00 web01 sshd[2007]: Accepted publickey for jsmith from 192.168.10.21 port 44943 ssh2
+Dec  3 07:30:00 web01 sshd[2199]: Failed password for root from 198.51.100.7 port 51370 ssh2
+Dec  3 08:10:00 web01 sshd[2205]: Failed password for root from 198.51.100.7 port 55128 ssh2
+Dec  3 08:14:00 web01 sshd[2042]: Failed password for root from 203.0.113.45 port 51000 ssh2
+Dec  3 08:14:06 web01 sshd[2043]: Failed password for invalid user ubuntu from 203.0.113.45 port 51007 ssh2
+Dec  3 08:14:18 web01 sshd[2050]: Failed password for invalid user ubuntu from 203.0.113.45 port 51014 ssh2
+Dec  3 08:14:21 web01 sshd[2051]: Failed password for admin from 203.0.113.45 port 51021 ssh2
+Dec  3 08:14:32 web01 sshd[2056]: Failed password for admin from 203.0.113.45 port 51028 ssh2
+Dec  3 08:14:41 web01 sshd[2065]: Failed password for admin from 203.0.113.45 port 51035 ssh2
+Dec  3 08:14:45 web01 sshd[2070]: Failed password for invalid user ubuntu from 203.0.113.45 port 51042 ssh2
+Dec  3 08:14:56 web01 sshd[2072]: Failed password for admin from 203.0.113.45 port 51049 ssh2
+Dec  3 08:15:08 web01 sshd[2076]: Failed password for invalid user ubuntu from 203.0.113.45 port 51056 ssh2
+Dec  3 08:15:16 web01 sshd[2085]: Failed password for root from 203.0.113.45 port 51063 ssh2
+Dec  3 08:15:20 web01 sshd[2086]: Failed password for invalid user ubuntu from 203.0.113.45 port 51070 ssh2
+Dec  3 08:15:32 web01 sshd[2094]: Failed password for admin from 203.0.113.45 port 51077 ssh2
+Dec  3 08:15:43 web01 sshd[2100]: Failed password for root from 203.0.113.45 port 51084 ssh2
+Dec  3 08:15:53 web01 sshd[2108]: Failed password for invalid user ubuntu from 203.0.113.45 port 51091 ssh2
+Dec  3 08:16:01 web01 sshd[2112]: Failed password for admin from 203.0.113.45 port 51098 ssh2
+Dec  3 08:16:06 web01 sshd[2114]: Failed password for admin from 203.0.113.45 port 51105 ssh2
+Dec  3 08:16:18 web01 sshd[2123]: Failed password for admin from 203.0.113.45 port 51112 ssh2
+Dec  3 08:16:28 web01 sshd[2131]: Failed password for admin from 203.0.113.45 port 51119 ssh2
+Dec  3 08:16:40 web01 sshd[2133]: Accepted password for admin from 203.0.113.45 port 51190 ssh2
+Dec  3 08:17:00 web01 CRON[3038]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 08:41:00 web01 sshd[2009]: Accepted publickey for mlopez from 192.168.10.34 port 41582 ssh2
+Dec  3 08:50:00 web01 sshd[2207]: Failed password for root from 198.51.100.7 port 45506 ssh2
+Dec  3 09:05:00 web01 sshd[2033]: Failed password for mlopez from 192.168.10.34 port 50211 ssh2
+Dec  3 09:05:20 web01 sshd[2040]: Accepted password for mlopez from 192.168.10.34 port 50215 ssh2
+Dec  3 09:17:00 web01 CRON[3088]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 09:30:00 web01 sshd[2208]: Failed password for root from 198.51.100.7 port 56177 ssh2
+Dec  3 10:17:00 web01 CRON[3444]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 10:34:00 web01 sshd[2015]: Accepted publickey for jsmith from 192.168.10.21 port 43084 ssh2
+Dec  3 11:02:00 web01 sshd[2142]: Failed password for invalid user oracle from 192.0.2.99 port 43868 ssh2
+Dec  3 11:02:05 web01 sshd[2148]: Failed password for invalid user postgres from 192.0.2.99 port 45405 ssh2
+Dec  3 11:02:08 web01 sshd[2155]: Failed password for invalid user test from 192.0.2.99 port 56022 ssh2
+Dec  3 11:02:10 web01 sshd[2164]: Failed password for invalid user guest from 192.0.2.99 port 42543 ssh2
+Dec  3 11:02:16 web01 sshd[2170]: Failed password for invalid user deploy from 192.0.2.99 port 50280 ssh2
+Dec  3 11:02:20 web01 sshd[2178]: Failed password for invalid user git from 192.0.2.99 port 59476 ssh2
+Dec  3 11:02:26 web01 sshd[2180]: Failed password for invalid user pi from 192.0.2.99 port 54948 ssh2
+Dec  3 11:02:28 web01 sshd[2188]: Failed password for invalid user user from 192.0.2.99 port 48845 ssh2
+Dec  3 11:02:30 web01 sshd[2193]: Failed password for invalid user support from 192.0.2.99 port 41988 ssh2
+Dec  3 11:02:36 web01 sshd[2198]: Failed password for invalid user ftp from 192.0.2.99 port 54602 ssh2
+Dec  3 11:17:00 web01 CRON[3428]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 12:17:00 web01 CRON[3071]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 12:37:00 web01 sshd[2024]: Accepted publickey for backup from 192.168.10.5 port 41900 ssh2
+Dec  3 13:17:00 web01 CRON[3246]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  3 14:17:00 web01 CRON[3092]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
