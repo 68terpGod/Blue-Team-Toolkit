@@ -62,11 +62,12 @@ def audit(password: str, words: set[str]) -> list[str]:
         findings.append("common password with characters added at the end")
     MIN_LENGTH = 12
     if len(password) < MIN_LENGTH: #Lets the user know if their password is too short, and at risk because of it
-        findings.append(f"Password is shorter than {MIN_LENGTH} characters({len(password)})")
+        findings.append(f"Password is shorter than {MIN_LENGTH} characters ({len(password)})")
     if re.search(r"(.)\1\1", password): #Checks for 3 repeating characters in a row
         findings.append(f"repeated characters")
     sequence_found = sequence_helper(password)
-    
+    if sequence_found is not None:
+        findings.append(f"contains a predictable sequence ('{sequence_found}')")
     return findings
     
 def sequence_helper(password):
@@ -79,14 +80,8 @@ def sequence_helper(password):
                 if piece in lowered:
                     return piece
     return None
-            
-    
-    
-    
-    
-    
 
-print(audit("DRAGON", return_passwords("sample_data/common_passwords.txt")))
+print(audit("AAAAASDF", return_passwords("sample_data/common_passwords.txt")))
             
             
 
