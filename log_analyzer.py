@@ -212,5 +212,44 @@ def print_report(result: dict):
         print()                                                  # blank line between alerts
     
     
-print_report(analyze("sample_data/auth.log"))                 # two alerts, CRITICAL first
-print_report(analyze("sample_data/auth.log", threshold=50))   # "No suspicious activity found."
+def main():
+    """
+    Runs the log analyzer from the command line.
+
+    Reads an auth.log file, finds brute-force and password-spraying attacks,
+    and prints a report, or JSON with --json for other tools to read.
+
+    Command-line options:
+        logfile (str): path to the auth.log file (required)
+        --threshold (int): failures in one window needed to raise an alert (default 5)
+        --window (int): length of the sliding window in minutes (default 10)
+        --year (int): the year of the log, since auth.log leaves it out (default YEAR)
+        --json: print the results as JSON instead of a report
+    """
+    parser = argparse.ArgumentParser(
+        description="Detect SSH brute-force and password-spraying attacks in auth.log")
+    parser.add_argument("logfile", help="path to an auth.log file")               # required, no dash
+    parser.add_argument("--threshold", type=int, default=5,                        # "5" typed in the terminal becomes the number 5
+                        help="failures in one window needed to raise an alert (default: %(default)s)")
+    parser.add_argument("--window", type=int, default=10,
+                        help="time window in minutes (default: %(default)s)")
+    parser.add_argument("--year", type=int, default=YEAR,
+                        help="year of the log, since auth.log leaves it out (default: %(default)s)")
+    parser.add_argument("--json", action="store_true",                             # a switch: True if typed, False if not
+                        help="print JSON instead of a report")
+    args = parser.parse_args()                                                     # read what the user typed
+
+    try:
+        result = analyze(args.logfile, args.threshold, args.window, args.year)    # run the whole analysis
+    except FileNotFoundError:                                                      # the log file doesn't exist
+        sys.exit(f"Error: file not found: {args.logfile}")                         # clear message instead of a traceback
+
+    if args.json:
+        print(json.dumps(result, indent=2))                                        # machine-readable output
+    else:
+        print_report(result)                                                       # human-readable report
+
+
+if __name__ == "__main__":
+    main()
+    
